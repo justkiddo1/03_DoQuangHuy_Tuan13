@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="_03_DoQuangHuy_Buoi12.Views.KhoaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:_03_DoQuangHuy_Buoi12.ViewModels">
+    <UserControl.DataContext>
+        <vm:KhoaViewModel/>
+    </UserControl.DataContext>
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <GroupBox Header="THONG TIN KHOA" Grid.Column="0" Padding="10" Margin="0,0,10,0">
+            <StackPanel>
+                <TextBlock Text="Ma khoa:" Margin="0,0,0,3"/>
+                <TextBox Text="{Binding InputMaKhoa, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,10"/>
+                <TextBlock Text="Ten khoa:" Margin="0,0,0,3"/>
+                <TextBox Text="{Binding InputTenKhoa, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,20"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Them" Command="{Binding ThemCommand}" Width="70" Margin="0,0,6,0"/>
+                    <Button Content="Sua"  Command="{Binding SuaCommand}"  Width="70" Margin="0,0,6,0"/>
+                    <Button Content="Xoa"  Command="{Binding XoaCommand}"  Width="70"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="DANH SACH KHOA" Grid.Column="1" Padding="6">
+            <DataGrid ItemsSource="{Binding DS_Khoa}"
+                      SelectedItem="{Binding SelectedKhoa}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ma khoa"  Binding="{Binding MaKhoa}"  Width="100"/>
+                    <DataGridTextColumn Header="Ten khoa" Binding="{Binding TenKhoa}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</UserControl>

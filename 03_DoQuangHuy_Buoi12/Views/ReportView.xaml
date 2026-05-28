@@ -1,0 +1,31 @@
+﻿<Window x:Class="_03_DoQuangHuy_Buoi12.Views.ReportView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Viewer="clr-namespace:SAPBusinessObjects.WPF.Viewer;assembly=SAPBusinessObjects.WPF.Viewer"
+        Title="ReportView" Height="600" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button x:Name="btn_showreport"
+                Content="DS Sinh viên"
+                HorizontalAlignment="Left"
+                Margin="10,10,0,0"
+                Width="120" Height="30"
+                Click="btn_showreport_Click"/>
+
+        <Button x:Name="btn_showreport2"
+                Content="DS sinh viên theo lớp"
+                HorizontalAlignment="Left"
+                Margin="162,15,0,5"
+                Width="120" Height="30"
+                Click="btn_showreport_Click"/>
+
+        <Viewer:CrystalReportsViewer
+                x:Name="report1"
+                Margin="5,5,5,5"
+                Grid.Row="1"/>
+    </Grid>
+</Window>

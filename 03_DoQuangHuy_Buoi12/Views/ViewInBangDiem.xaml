@@ -1,0 +1,11 @@
+﻿<Window x:Class="_03_DoQuangHuy_Buoi12.Views.ViewInBangDiem"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cr="clr-namespace:SAPBusinessObjects.WPF.Viewer;assembly=SAPBusinessObjects.WPF.Viewer"
+        Title="Bảng điểm sinh viên"
+        WindowStartupLocation="CenterScreen"
+        Width="900" Height="650">
+    <Grid>
+        <cr:CrystalReportsViewer x:Name="rpt_bangdiem"/>
+    </Grid>
+</Window>

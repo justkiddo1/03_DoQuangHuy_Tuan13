@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="_03_DoQuangHuy_Buoi12.Views.MonHocView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:_03_DoQuangHuy_Buoi12.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="420" d:DesignWidth="750">
+    <UserControl.DataContext>
+        <vm:MonHocViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Quan ly Mon hoc" FontSize="16" FontWeight="Bold"
+                   Margin="0,0,0,10" Grid.Row="0"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- THONG TIN MON HOC -->
+            <GroupBox Header="THONG TIN MON HOC" Grid.Column="0" Padding="10" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Ma mon:" Margin="0,0,0,3"/>
+                    <TextBox Text="{Binding InputMa, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsEditing}"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Ten mon hoc:" Margin="0,0,0,3"/>
+                    <TextBox Text="{Binding InputTen, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsEditing}"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="So tin chi:" Margin="0,0,0,3"/>
+                    <TextBox Text="{Binding InputSoTC, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsEditing}"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Tinh chat:" Margin="0,0,0,3"/>
+                    <ComboBox ItemsSource="{Binding DS_TinhChat}"
+                              SelectedItem="{Binding InputTinhChat}"
+                              IsEnabled="{Binding IsEditing}"
+                              Margin="0,0,0,20"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Them" Command="{Binding ThemCommand}" Width="60" Margin="0,0,4,0"/>
+                        <Button Content="Sua"  Command="{Binding SuaCommand}"  Width="60" Margin="0,0,4,0"/>
+                        <Button Content="Xoa"  Command="{Binding XoaCommand}"  Width="60"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Luu" Command="{Binding LuuCommand}" Width="60" Margin="0,0,4,0"/>
+                        <Button Content="Huy" Command="{Binding HuyCommand}" Width="60"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- DANH SACH MON HOC -->
+            <GroupBox Header="DANH SACH MON HOC" Grid.Column="1" Padding="6">
+                <DataGrid ItemsSource="{Binding DS_MonHoc}"
+                          SelectedItem="{Binding SelectedMonHoc}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ma mon"     Binding="{Binding MaMonHoc}"  Width="110"/>
+                        <DataGridTextColumn Header="Ten mon hoc" Binding="{Binding TenMonHoc}" Width="*"/>
+                        <DataGridTextColumn Header="So TC"      Binding="{Binding SoTC}"      Width="60"/>
+                        <DataGridTextColumn Header="Tinh chat"  Binding="{Binding TinhChat}"  Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>
